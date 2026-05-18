@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMT Marketing — Rezultate Reale. Fără Scuze.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #080808;
+    --white: #f2f0eb;
+    --gray: #1a1a1a;
+    --gray2: #2a2a2a;
+    --muted: #666;
+    --accent: #f2f0eb;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    cursor: crosshair;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--white); color: var(--black); }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    border-bottom: 1px solid #1a1a1a;
+    background: rgba(8,8,8,0.95);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--muted); }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--white);
+    padding: 10px 20px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.8; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 72px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-display);
+    font-size: clamp(120px, 20vw, 280px);
+    color: transparent;
+    -webkit-text-stroke: 1px #1a1a1a;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--muted);
+    display: inline-block;
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    max-width: 1000px;
+    margin-bottom: 48px;
+  }
+
+  .hero-headline em {
+    font-style: normal;
+    -webkit-text-stroke: 1px var(--white);
+    color: transparent;
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+  }
+
+  .hero-tagline {
+    font-family: var(--font-body);
+    font-size: clamp(14px, 2vw, 18px);
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .hero-tagline strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .hero-scroll {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 48px;
+    background: var(--muted);
+    display: block;
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid #1a1a1a;
+    border-bottom: 1px solid #1a1a1a;
+    padding: 16px 0;
+    background: var(--gray);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    text-transform: uppercase;
+  }
+
+  .marquee-item::after {
+    content: '×';
+    color: #333;
+    font-size: 18px;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION BASE */
+  section { padding: 120px 48px; border-bottom: 1px solid #1a1a1a; }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 60px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::before {
+    content: attr(data-num);
+    font-size: 10px;
+    color: #333;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #1a1a1a;
+    max-width: 80px;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 1px solid #1a1a1a;
+  }
+
+  .service-item {
+    padding: 48px 40px;
+    border-right: 1px solid #1a1a1a;
+    border-bottom: 1px solid #1a1a1a;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-item:nth-child(even) { border-right: none; }
+  .service-item:nth-child(3), .service-item:nth-child(4) { border-bottom: none; }
+
+  .service-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--white);
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+  }
+
+  .service-item:hover::before { transform: translateY(0); }
+
+  .service-item:hover .service-num,
+  .service-item:hover .service-title,
+  .service-item:hover .service-desc,
+  .service-item:hover .service-arrow {
+    color: var(--black);
+  }
+
+  .service-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #333;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s;
+  }
+
+  .service-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 48px);
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s;
+    line-height: 1;
+  }
+
+  .service-desc {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 360px;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s;
+    font-weight: 300;
+  }
+
+  .service-arrow {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    font-size: 24px;
+    color: #333;
+    z-index: 1;
+    transition: color 0.3s, transform 0.3s;
+  }
+
+  .service-item:hover .service-arrow { transform: translate(4px, -4px); }
+
+  /* WHY */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .why-left h2 {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    margin-bottom: 40px;
+  }
+
+  .why-left h2 em {
+    font-style: normal;
+    -webkit-text-stroke: 1px var(--white);
+    color: transparent;
+  }
+
+  .why-left p {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 440px;
+  }
+
+  .why-right { padding-top: 16px; }
+
+  .why-item {
+    padding: 28px 0;
+    border-bottom: 1px solid #1a1a1a;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .why-item:first-child { border-top: 1px solid #1a1a1a; }
+
+  .why-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #333;
+    padding-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .why-content h3 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .why-content p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* PROCESS */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid #1a1a1a;
+    margin-top: 0;
+  }
+
+  .process-step {
+    padding: 48px 36px;
+    border-right: 1px solid #1a1a1a;
+    position: relative;
+  }
+
+  .process-step:last-child { border-right: none; }
+
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 80px;
+    color: #1a1a1a;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* STATS */
+  .stats-section {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid #ccc;
+  }
+
+  .stat-item {
+    padding: 60px 48px;
+    border-right: 1px solid #ccc;
+    text-align: left;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 8vw, 96px);
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .stats-section .section-label { color: #aaa; }
+  .stats-section .section-label::before { color: #ccc; }
+  .stats-section .section-label::after { background: #ddd; }
+
+  /* CTA */
+  .cta-section {
+    text-align: left;
+    padding: 160px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    border: 1px solid #1a1a1a;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .cta-bg::before {
+    content: '';
+    position: absolute;
+    inset: 60px;
+    border: 1px solid #1a1a1a;
+    border-radius: 50%;
+  }
+
+  .cta-section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 10vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    margin-bottom: 48px;
+    max-width: 900px;
+  }
+
+  .cta-section h2 em {
+    font-style: normal;
+    -webkit-text-stroke: 1px var(--white);
+    color: transparent;
+  }
+
+  .cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--white);
+    color: var(--black);
+    padding: 18px 40px;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-secondary {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+
+  .btn-secondary:hover { color: var(--white); }
+
+  .btn-secondary::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+
+  .btn-secondary:hover::after { transform: translateX(4px); }
+
+  /* CONTACT FORM */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-left h2 {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    margin-bottom: 32px;
+  }
+
+  .contact-left p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-info-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .contact-info-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #333;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-top: 3px;
+    min-width: 60px;
+  }
+
+  .contact-info-value {
+    font-size: 14px;
+    color: var(--white);
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 0; }
+
+  .form-group {
+    border-bottom: 1px solid #1a1a1a;
+    padding: 8px 0;
+    position: relative;
+  }
+
+  .form-group:first-child { border-top: 1px solid #1a1a1a; }
+
+  .form-group label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 8px;
+    padding-top: 16px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    padding: 0 0 16px;
+    resize: none;
+    appearance: none;
+    cursor: crosshair;
+  }
+
+  .form-group select option { background: var(--black); }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #333; }
+
+  .form-submit {
+    margin-top: 40px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--white);
+    color: var(--black);
+    padding: 18px 40px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    align-self: flex-start;
+  }
+
+  .form-submit:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-logo span { color: var(--muted); }
+
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #333;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-tagline {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #333;
+    letter-spacing: 0.08em;
+    font-style: italic;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* CURSOR DOT */
+  .cursor {
+    width: 8px;
+    height: 8px;
+    background: var(--white);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+    transition: transform 0.1s;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px 60px; }
+    section { padding: 80px 24px; }
+    .services-grid, .why-grid, .contact-grid, .stats-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .service-item:nth-child(even) { border-right: none; }
+    .service-item:nth-child(odd) { border-right: none; }
+    .service-item { border-right: none !important; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MMT<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicii">Servicii</a></li>
+    <li><a href="#proces">Proces</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hai să vorbim</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">MMT</div>
+
+  <div class="hero-tag">Marketing · Strategie · Rezultate</div>
+
+  <h1 class="hero-headline">
+    Clienți noi.<br>
+    <em>Lunar.</em><br>
+    Garantat.
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="hero-tagline">
+      Nu vindem postări. Nu vindem promisiuni.<br>
+      <strong>Vindem creștere reală pentru afacerea ta.</strong>
+    </p>
+    <div class="hero-scroll">Scroll</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Facebook Ads</span>
+    <span class="marquee-item">Google Business</span>
+    <span class="marquee-item">Conținut Organic</span>
+    <span class="marquee-item">Strategie de Marketing</span>
+    <span class="marquee-item">Copywriting</span>
+    <span class="marquee-item">Instagram Ads</span>
+    <span class="marquee-item">Creștere Locală</span>
+    <span class="marquee-item">Facebook Ads</span>
+    <span class="marquee-item">Google Business</span>
+    <span class="marquee-item">Conținut Organic</span>
+    <span class="marquee-item">Strategie de Marketing</span>
+    <span class="marquee-item">Copywriting</span>
+    <span class="marquee-item">Instagram Ads</span>
+    <span class="marquee-item">Creștere Locală</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servicii">
+  <div class="section-label" data-num="01">Servicii</div>
+
+  <div class="services-grid fade-up">
+    <div class="service-item">
+      <div class="service-num">01 / 04</div>
+      <div class="service-title">Conținut Organic</div>
+      <div class="service-desc">Postări care nu arată ca marketing. Arată ca realitate. Construim prezență, autoritate și încredere — lunar, consistent, fără bătăi de cap pentru tine.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">02 / 04</div>
+      <div class="service-title">Facebook & Instagram Ads</div>
+      <div class="service-desc">Reclame care opresc scrollul și convertesc. Nu facem reclame frumoase. Facem reclame care aduc clienți și returnează investiția.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">03 / 04</div>
+      <div class="service-title">Google Business</div>
+      <div class="service-desc">Locul 1 pe Google Maps când cineva caută serviciul tău în orașul tău. Recenzii, optimizare, vizibilitate. Trafic gratuit, lunar, recurent.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">04 / 04</div>
+      <div class="service-title">Strategie & Copywriting</div>
+      <div class="service-desc">Cuvintele potrivite schimbă decizii. Construim mesajul care rezonează cu clientul tău înainte ca acesta să realizeze că are nevoie de tine.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="despre">
+  <div class="section-label" data-num="02">De ce MMT</div>
+
+  <div class="why-grid">
+    <div class="why-left fade-up">
+      <h2>Nu suntem<br><em>agenție.</em><br>Suntem<br>parteneri.</h2>
+      <p>Majoritatea agențiilor îți vând servicii. Noi îți vindem rezultate. Diferența e că noi câștigăm când câștigi tu — și ne interesează business-ul tău la fel de mult ca al nostru.</p>
+    </div>
+
+    <div class="why-right fade-up">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div class="why-content">
+          <h3>Fără Contracte Lungi</h3>
+          <p>Lucrăm lună de lună. Dacă nu livrăm, nu ai niciun motiv să continui. Asta ne ține concentrați pe rezultate, nu pe reînnoire.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div class="why-content">
+          <h3>Specialiști în Piața Românească</h3>
+          <p>Înțelegem psihologia clientului român. Știm ce convertește și ce nu. Nu aplicăm șabloane occidentale pe o piață cu alte reguli.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div class="why-content">
+          <h3>Comunicare Directă</h3>
+          <p>Fără rapoarte inutile și ședințe de 2 ore. Știi ce facem, de ce facem și ce rezultate aducem. Simplu și clar.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div class="why-content">
+          <h3>Orientați pe ROI</h3>
+          <p>Fiecare decizie de marketing trece prin un singur filtru: aduce bani? Dacă nu — nu o facem.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="proces">
+  <div class="section-label" data-num="03">Cum lucrăm</div>
+
+  <div class="process-steps fade-up">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Analizăm</div>
+      <div class="step-desc">Înțelegem business-ul tău, publicul tău, concurența și oportunitatea. Nicio strategie fără diagnostic clar.</div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Strategizăm</div>
+      <div class="step-desc">Construim un plan specific pentru afacerea ta. Nu copiem strategii generice. Fiecare client primește o abordare proprie.</div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-title">Executăm</div>
+      <div class="step-desc">Livrăm consistent. Conținut, reclame, optimizări — tot ce e nevoie pentru ca planul să funcționeze în realitate.</div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-title">Creștem</div>
+      <div class="step-desc">Analizăm ce funcționează, dublăm pe ce merge și eliminăm ce nu. Optimizare continuă spre rezultate tot mai bune.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="section-label" data-num="04">Rezultate</div>
+
+  <div class="stats-grid fade-up">
+    <div class="stat-item">
+      <div class="stat-num">#1</div>
+      <div class="stat-label">Poziție Google Maps obținută pentru client</div>
+    </div>
+
+    <div class="stat-item">
+      <div class="stat-num">5.0</div>
+      <div class="stat-label">Rating mediu obținut prin strategie de recenzii</div>
+    </div>
+
+    <div class="stat-item">
+      <div class="stat-num">3×</div>
+      <div class="stat-label">Creștere medie a vizibilității online în primele 90 de zile</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+
+  <h2 class="fade-up">
+    Afacerea ta<br>
+    merită mai<br>
+    <em>mulți clienți.</em>
+  </h2>
+
+  <div class="cta-actions fade-up">
+    <a href="#contact" class="btn-primary">Vreau mai mulți clienți</a>
+    <a href="#servicii" class="btn-secondary">Vezi serviciile</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" data-num="05">Contact</div>
+
+  <div class="contact-grid">
+    <div class="contact-left fade-up">
+      <h2>Hai să vorbim<br>serios.</h2>
+      <p>Nu trimitem oferte generice. Vrem să înțelegem business-ul tău și să îți spunem sincer dacă te putem ajuta și cum.</p>
+
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-value">contact@mmtmarketing.ro</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Telefon</div>
+          <div class="contact-info-value">+40 7XX XXX XXX</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Locație</div>
+          <div class="contact-info-value">România — lucrăm cu clienți din toată țara</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right fade-up">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>Numele tău</label>
+          <input type="text" placeholder="Ion Popescu" required>
+        </div>
+
+        <div class="form-group">
+          <label>Afacerea ta</label>
+          <input type="text" placeholder="Ex: Instalații electrice Oradea" required>
+        </div>
+
+        <div class="form-group">
+          <label>Telefon sau email</label>
+          <input type="text" placeholder="Cum te contactăm?" required>
+        </div>
+
+        <div class="form-group">
+          <label>Ce vrei să rezolvi?</label>
+          <textarea rows="4" placeholder="Spune-ne pe scurt situația..."></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">Trimite mesajul →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MMT<span>.</span></div>
+  <div class="footer-copy">© 2025 MMT Marketing. Toate drepturile rezervate.</div>
+  <div class="footer-tagline">Rezultate reale. Fără scuze.</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  // Intersection observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Mesaj trimis ✓';
+    btn.style.background = '#f2f0eb';
+    btn.style.opacity = '0.6';
+    btn.disabled = true;
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
